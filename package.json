@@ -1,5 +1,5 @@
 {
-  "name": "creative-engineer-portfolio",
+  "name": "mboumba-harold-portfolio",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.468.0",
     "next": "^14.2.21",

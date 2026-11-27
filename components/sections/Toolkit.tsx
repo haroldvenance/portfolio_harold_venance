@@ -1,12 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { usePrefs } from "@/components/Preferences";
-import { HardHat, BrainCircuit } from "lucide-react"; // Ajout de BrainCircuit pour l'IA
+import { HardHat, BrainCircuit, BarChart3 } from "lucide-react";
 import {
   SiPython, SiRust, SiTypescript, SiFastapi, SiNodedotjs,
-  SiPostgresql, SiSolidity, SiEthereum,
-  SiGit, SiDocker
+  SiPostgresql, SiSolidity, SiEthereum, SiGit, SiDocker,
 } from "react-icons/si";
 
 const toolkit = [
@@ -16,10 +14,11 @@ const toolkit = [
   { name: "FastAPI", icon: <SiFastapi /> },
   { name: "Node.js", icon: <SiNodedotjs /> },
   { name: "SQL", icon: <SiPostgresql /> },
-  { name: "LLMs / RAG", icon: <BrainCircuit /> }, // Icône garantie
+  { name: "LLMs / RAG", icon: <BrainCircuit /> },
+  { name: "BI / Data", icon: <BarChart3 /> },
   { name: "Solidity", icon: <SiSolidity /> },
   { name: "Ethereum", icon: <SiEthereum /> },
-  { name: "Hardhat", icon: <HardHat /> }, // Icône garantie
+  { name: "Hardhat", icon: <HardHat /> },
   { name: "Git", icon: <SiGit /> },
   { name: "Docker", icon: <SiDocker /> },
 ];
@@ -28,34 +27,28 @@ export default function Toolkit() {
   const { t } = usePrefs();
 
   return (
-    <section className="stack section-wrap section-block">
-      <div className="stack-copy">
-        <span className="section-index">{t.toolkit.index}</span>
-        <h2>{t.toolkit.h2[0]}<br />{t.toolkit.h2[1]}<span className="gradient-text">{t.toolkit.h2[2]}</span></h2>
-        <p>{t.toolkit.body}</p>
-      </div>
-      
-      <div className="stack-cloud">
-        {toolkit.map((item, i) => (
-          <motion.span 
-            key={item.name} 
-            whileHover={{ y: -4, scale: 1.04 }} 
-            transition={{ type: "spring", stiffness: 300 }} 
-            className={i % 4 === 0 ? "highlight" : ""}
-          >
-            {item.icon} 
-            {item.name}
-          </motion.span>
-        ))}
-      </div>
-
-      <div className="terminal">
-        <div className="terminal-bar"><span /><span /><span /><small>~/harold/engineering</small></div>
-        <div className="terminal-body">
-          <p><b>➜</b> whoami</p>
-          <p className="terminal-result">{t.toolkit.whoami}</p>
-          <p><b>➜</b> mission --status</p>
-          <p className="terminal-result success">{t.toolkit.mission}<span>▌</span></p>
+    <section className="section-wrap section-block" id="toolkit" aria-labelledby="toolkit-title">
+      <h2 className="section-title" id="toolkit-title">{t.toolkit.h2[0]}<br />{t.toolkit.h2[1]}{t.toolkit.h2[2]}</h2>
+      <div className="stack-layout">
+        <div>
+          <p className="stack-body">{t.toolkit.body}</p>
+          <ul className="stack-cloud">
+            {toolkit.map((item, i) => (
+              <li key={item.name} className={i % 4 === 0 ? "highlight" : ""}>
+                {item.icon}
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="terminal" aria-hidden="true">
+          <div className="terminal-bar"><span /><span /><span /><small>~/harold/engineering</small></div>
+          <div className="terminal-body">
+            <p><b>➜</b> whoami</p>
+            <p className="terminal-result">{t.toolkit.whoami}</p>
+            <p><b>➜</b> mission --status</p>
+            <p className="terminal-result success">{t.toolkit.mission}<span className="cursor">▌</span></p>
+          </div>
         </div>
       </div>
     </section>

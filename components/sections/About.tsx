@@ -8,18 +8,15 @@ export default function About() {
   const { t } = usePrefs();
 
   return (
-    <section className="about section-wrap section-block" id="about">
-      <div className="section-heading">
-        <span className="section-index">{t.about.index}</span>
-        <h2>{t.about.h2[0]}<span className="gradient-text">{t.about.h2[1]}</span></h2>
-      </div>
+    <section className="section-wrap section-block" id="about" aria-labelledby="about-title">
+      <h2 className="section-title" id="about-title">{t.about.h2.join("")}</h2>
       <div className="about-grid">
         <p className="about-lead"><Rich parts={t.about.lead} as="em" /></p>
         <div className="about-copy">
           <p>{t.about.body}</p>
-          <div className="principles">
-            {t.about.principles.map((label) => <span key={label}><CheckCircle2 /> {label}</span>)}
-          </div>
+          <ul className="principles">
+            {t.about.principles.map((label) => <li key={label}><CheckCircle2 size={16} aria-hidden="true" /> {label}</li>)}
+          </ul>
         </div>
       </div>
     </section>

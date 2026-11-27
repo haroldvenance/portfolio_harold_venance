@@ -1,43 +1,39 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, Download } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Controls from "@/components/Controls";
 import { usePrefs } from "@/components/Preferences";
 import { profile } from "@/lib/i18n";
 
-const navIds = ["about", "expertise", "projects", "experience", "contact"] as const;
+const navIds = ["about", "company", "expertise", "projects", "experience", "contact"] as const;
 
 export default function Header() {
   const { t } = usePrefs();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const mailto = `mailto:${profile.email}`;
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`;
 
   return (
     <header className="topbar">
-      <a className="brand" href="#home" onClick={closeMenu}>
-        <span className="brand-mark">H<span>.</span></span>
-        <span>{profile.shortName}<small>{t.ui.role}</small></span>
-      </a>
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        {navIds.map((id) => (
-          <a key={id} href={`#${id}`} onClick={closeMenu}>{t.nav[id]}</a>
-        ))}
-      </nav>
-      <Controls />
-      <button className="menu-toggle" aria-label={t.ui.toggleMenu} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-        {menuOpen ? <X /> : <Menu />}
-      </button>
-      
-      {/* Actions desktop */}
-      <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-        <a className="resume-link" href={profile.cvUrl} target="_blank" rel="noreferrer" title={t.ui.downloadCv}>
-          <Download size={15} /> <span className="cv-text">CV</span>
+      <a className="skip-link" href="#content">{t.ui.skip}</a>
+      <div className="topbar-inner section-wrap">
+        <a className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">H<span>.</span></span>
+          <span className="brand-text">{profile.shortName}<small>{t.ui.role}</small></span>
         </a>
-        <a className="resume-link" href={`${mailto}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>
-          {t.topCta} <ArrowUpRight size={15} />
-        </a>
+        <nav id="primary-nav" className={menuOpen ? "nav nav-open" : "nav"}>
+          {navIds.map((id) => (
+            <a key={id} href={`#${id}`} onClick={closeMenu}>{t.nav[id]}</a>
+          ))}
+        </nav>
+        <div className="topbar-actions">
+          <Controls />
+          <a className="top-cta" href={mailto}>{t.topCta} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+        <button type="button" className="menu-toggle" aria-label={t.ui.toggleMenu} aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
     </header>
   );

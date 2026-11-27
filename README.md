@@ -1,25 +1,24 @@
-# Creative Engineer Portfolio
+# Portfolio — MBOUMBA-DZUCHEU Harold
 
-A dark, interactive, responsive portfolio starter built with Next.js, TypeScript, CSS and Framer Motion.
+Next.js 14 · TypeScript · Framer Motion. Site : https://mboumba-harold.zalatech.net
 
-## Run locally
-
-Requirements: Node.js 18.17+.
-
+## Lancer en local
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open http://localhost:3000.
+## Où modifier quoi
+- `lib/i18n.ts` : tous les textes FR/EN, coordonnées (`profile`), URL du site et de Zalatech.
+- `app/layout.tsx` : métadonnées SEO (title, Open Graph, Twitter, icônes, canonical).
+- `app/page.tsx` : données structurées JSON-LD (Person, Organization Zalatech, WebSite).
+- `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts` : robots.txt, sitemap.xml, manifest.
+- `app/globals.css` : design (variables de couleur clair/sombre en haut du fichier).
+- `public/zala.png` (logo mode clair) · `public/sombre.png` (logo mode sombre).
+- `public/favicon.ico`, `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` : le « H ».
+- `public/og-image.jpg` : image d'aperçu des partages (1200×628).
 
-
-## Deploy
-
-Push the project to GitHub and import the repository into Vercel. The default Next.js build settings should work.
-
-## Notes
-
-- The site uses Google Fonts via CSS import; remove the import or self-host fonts if you need fully local font assets.
-- Framer Motion animations respect `prefers-reduced-motion`.
-- Contact form is intentionally not included; the contact CTA uses email links.
+## Après la mise en ligne
+1. Ajouter le site dans Google Search Console et soumettre `/sitemap.xml`.
+2. Tester l'aperçu de partage (LinkedIn Post Inspector, WhatsApp).

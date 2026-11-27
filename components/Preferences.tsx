@@ -31,7 +31,7 @@ function applyTheme(theme: Theme) {
 export function PreferencesProvider({ children }: { children: React.ReactNode }) {
   // Valeurs par défaut identiques au rendu serveur ; le script inline de layout.tsx
   // a déjà posé les vraies préférences sur <html> avant le premier affichage.
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
